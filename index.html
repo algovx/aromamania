@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><style>html,body{background:#f4dce9}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AromaManía – Santa Cruz de la Salceda</title>
+<title>AromaManía</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0d3321;--bg2:#165a37;--panel:#0f2c1d;--ink:#e9e2c8;--gold:#d9a93a;--cell:#fbe7a2}
@@ -378,6 +378,12 @@ html{background:#f4dce9}#intro{background:radial-gradient(circle at 18% 22%,#fbd
 #avCommentList .avAuthorBody p{margin:2px 0 0}
 @media(max-width:480px){#avCommentList .avAuthorAvatar{width:24px;height:24px;max-width:24px;max-height:24px;flex-basis:24px}#avCommentList .avAuthorHeading{min-height:24px}#avCommentList .avAuthorReply{margin-left:4px;padding:4px 6px}}
 </style><style>#avRegister[hidden],#avRegister [hidden]{display:none!important}#avRegister{padding:10px;border:1px solid var(--av-accent);border-radius:10px}#avRegister label{display:block;font-weight:bold;margin-bottom:6px}.avRegisterRow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}#avRegisterName{flex:1;min-width:100px;border-radius:8px;padding:7px;font:inherit;color:#222;background:#fff}#avRegisterStatus{font-size:12px;margin:6px 0 0}</style><style>#avTikTok{position:fixed;left:max(8px,env(safe-area-inset-left));top:max(5px,env(safe-area-inset-top));width:30px;height:30px;display:grid;place-items:center;background:#101010;color:white;border:1px solid #fff4;border-radius:9px;z-index:10001;text-decoration:none;box-shadow:0 2px 6px #0005}#avTikTok:hover{background:#282828}#avTikTok:focus-visible{outline:2px solid #d5aa58;outline-offset:3px}#avTikTok svg{display:block;pointer-events:none}#avCommentText:disabled{opacity:.65;cursor:not-allowed}#avCommentRequirement{font-size:12px;margin:2px 0;color:inherit}#avCommentRequirement[hidden]{display:none!important}@media(max-width:600px){#avTikTok{width:30px;height:30px;left:max(5px,env(safe-area-inset-left));top:max(4px,env(safe-area-inset-top))}#avTikTok svg{width:20px;height:20px}}</style><style>#side .avPresence{display:flex;align-items:center;gap:6px;margin:9px 0 0;padding-top:8px;border-top:1px solid #d5aa5866;font-size:.86em}.avPresenceDot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#79ba86}#avPresenceCount{font-variant-numeric:tabular-nums;font-weight:600}</style></head><body>
+<dialog id="fullRank" aria-labelledby="fullRankTitle">
+  <header class="fullRankHeader"><h2 id="fullRankTitle">🏆 Ranking completo</h2><button id="closeFullRank" type="button" aria-label="Cerrar ranking" title="Cerrar ranking">×</button></header>
+  <div id="fullRankStatus"></div>
+  <ol id="fullRankList" aria-label="Mejores tiempos"></ol>
+  <div id="fullRankCount"></div>
+</dialog>
 <div id="farewell" tabindex="-1" role="dialog" aria-modal="true" aria-label="Despedida" aria-hidden="true"><img class="land" alt="Flor perfumada" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48dGV4dCB4PSI1MCIgeT0iNzgiIGZvbnQtc2l6ZT0iODAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPvCfjLg8L3RleHQ+PC9zdmc+"><div class="shade"></div><div class="fareBrand"><img class="nariz-oval" alt="Nariz del museo"><img id="fareLogo" alt="Algorithmic Vision"></div><div class="words"><div class="orn">❀ ─── ✿ ─── ❀</div><h2>¡Hasta pronto, amante de los aromas!</h2><p><i>Cada aroma puede despertar un recuerdo.</i></p></div></div><button id="devAutoQuick" type="button" hidden aria-label="Los: desactivar partida de prueba">Los <small>· Prueba automática</small></button><div id="app">
 <div id="bw"><h1>AromaManía</h1>
 <div id="bc"><svg id="bd" viewBox="22 88 1492 884"></svg><div id="hud">⏱ 0:00.0</div><div id="mb"></div>
@@ -386,7 +392,7 @@ html{background:#f4dce9}#intro{background:radial-gradient(circle at 18% 22%,#fbd
 <div class="card"><div class="row">Música <input type="range" id="vm" min="0" max="1" step=".02" value=".1"> Efectos <input type="range" id="vf" min="0" max="1" step=".02" value=".8"></div>
 
 <div class="row" style="margin-top:8px"><button id="new">Nueva partida</button><button id="pz">⏸ Pausa</button><button id="ex">🧭 Explorar</button><button id="sx">🚪 Salir</button></div></div>
-<div class="card mobileRanking"><h3>Clasificación</h3><ol id="rank"></ol><div id="rnote" style="font-size:13px;opacity:.6;margin-top:4px"></div></div>
+<div class="card mobileRanking"><h3>Clasificación <button id="openRank" type="button" aria-haspopup="dialog" aria-controls="fullRank">🏆 Ranking</button></h3><ol id="rank"></ol><div id="rnote" style="font-size:13px;opacity:.6;margin-top:4px"></div></div>
 <div class="card" id="msg"></div>
 <div class="card"><details><summary>Reglas que usa esta versión</summary>
 <p>Objetivo: llegar a la meta del centro (casilla 63) en el <b>menor tiempo</b>. Tirada exacta: si te pasas, retrocedes lo que sobra.</p>
@@ -596,7 +602,52 @@ const ClaudeDb={note:"Ranking compartido",col:null,
  async init(cb,onErr){const db=await window.claude?.use?.("db");if(!db)throw new Error("sin db");this.col=db.collection("aromamania-ranking");this.col.orderBy("ms","asc").onSnapshot(s=>cb(s.docs.map(d=>d.data())),onErr)},
  async add(r){await this.col.add(r)}};
 function rankRows(records,current){const all=normalizeRank(records);if(current){if(!current.prov){const i=all.findIndex(x=>sameRank(x,current));if(i>=0)all.splice(i,1)}all.push(current);all.sort((a,b)=>a.ms-b.ms||(a===current?1:b===current?-1:0))}const ix=all.indexOf(current);const rows=all.slice(0,current?4:3).map((x,i)=>[x,i+1]);if(ix>=4)rows[3]=[current,ix+1];return rows}
-function renderRank(){const current=rankFinal||(rankActive?{name:pname,ms:Math.max(0,el()),prov:true}:null);const rows=rankRows(rank,current);document.getElementById("rank").innerHTML=rows.map(([x,i])=>`<li class="${x===current?"me":""}"><b>${i}º</b><span>${esc(x.name)}${x===current?' <small class="rankDot" aria-label="Jugador actual" title="Jugador actual"></small>':''}</span><time>${fmt(x.ms)}</time></li>`).join("");const mr=document.getElementById("mobileRankText"),live=rows.find(([x])=>x===current);if(mr)mr.textContent=live?`${live[1]}º · ${fmt(current.ms)}`:"Clasificación";document.getElementById("rnote").textContent=RK?RK.note:""}
+function renderRank(){const current=rankFinal||(rankActive?{name:pname,ms:Math.max(0,el()),prov:true}:null);const rows=rankRows(rank,current);document.getElementById("rank").innerHTML=rows.map(([x,i])=>`<li class="${x===current?"me":""}"><b>${i}º</b><span>${esc(x.name)}${x===current?' <small class="rankDot" aria-label="Jugador actual" title="Jugador actual"></small>':''}</span><time>${fmt(x.ms)}</time></li>`).join("");const mr=document.getElementById("mobileRankText"),live=rows.find(([x])=>x===current);if(mr)mr.textContent=live?`${live[1]}º · ${fmt(current.ms)}`:"Clasificación";document.getElementById("rnote").textContent=RK?RK.note:"";renderFullRank()}
+
+// AV_FULL_RANK_START
+function renderFullRank(){
+  const modal=document.getElementById("fullRank");
+  if(!modal.open)return;
+  const all=normalizeRank(rank), rows=all.slice(0,50);
+  const list=document.getElementById("fullRankList");
+  const html=rows.map((x,i)=>`<li><b>${i+1}º</b><span>${esc(x.name)}</span><time>${fmt(x.ms)}</time></li>`).join("");
+  if(list.innerHTML!==html)list.innerHTML=html;
+  document.getElementById("fullRankStatus").textContent=RK?RK.note:"";
+  document.getElementById("fullRankCount").textContent=all.length>50?"50 mejores tiempos de "+all.length:rows.length+" tiempos en la clasificación";
+}
+(function setupFullRank(){
+  const modal=document.getElementById("fullRank"),button=document.getElementById("openRank"),close=document.getElementById("closeFullRank");
+  let trigger=button;
+  function show(e){
+    if(modal.open)return;
+    trigger=e.currentTarget;
+    modal.showModal();
+    renderFullRank();
+    syncRanking();
+  }
+  button.addEventListener("click",show);
+  const mobile=document.getElementById("mobileRank");
+  if(mobile){
+    mobile.setAttribute("aria-haspopup","dialog");
+    mobile.setAttribute("aria-controls","fullRank");
+    mobile.addEventListener("click",e=>{e.stopImmediatePropagation();show(e)},true);
+  }
+  close.addEventListener("click",()=>modal.close());
+  modal.addEventListener("cancel",e=>{e.preventDefault();modal.close()});
+  modal.addEventListener("click",e=>{
+    if(e.target!==modal)return;
+    const r=modal.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();
+  });
+  document.addEventListener("keydown",e=>{
+    if(!modal.open)return;
+    if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();modal.close()}
+  },true);
+  modal.addEventListener("keydown",e=>e.stopPropagation());
+  modal.addEventListener("close",()=>{if(trigger?.getClientRects().length)trigger.focus({preventScroll:true});else button.focus({preventScroll:true})});
+})();
+// AV_FULL_RANK_END
+
 
 const rankURL="https://parchismania-9dd7f-default-rtdb.europe-west1.firebasedatabase.app/ranking_aromamania";
 const Network={note:"Ranking compartido en red"};
@@ -1398,5 +1449,26 @@ const AVComments=(()=>{
  #side #rank li{min-height:18px;font-size:13px;line-height:1.2;padding:1px 0}
  #side #rnote{font-size:11px!important;margin-top:3px!important}
 }
+</style>
+
+<style id="av-full-ranking-style">
+#side>.mobileRanking h3{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#openRank{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto;min-height:28px;padding:3px 9px;border:1px solid #79478e;border-radius:20px;background:#fffcfa;color:#79478e;font:600 12px/1.2 system-ui,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:none}
+#openRank:hover,#openRank:focus-visible{background:#79478e;color:white}
+#fullRank:not([open]){display:none!important}
+#fullRank[open]{box-sizing:border-box;display:flex;flex-direction:column;position:fixed;inset:0;margin:auto;width:min(460px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:85vh;max-height:85dvh;padding:18px;border:1px solid #79478e;border-radius:20px;background:#fffcfa;color:#3d2852;font:14px/1.4 system-ui,sans-serif;box-shadow:0 16px 60px #0005;overflow:hidden}
+#fullRank::backdrop{background:rgba(25,15,28,.55)}
+#fullRank .fullRankHeader{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 8px;flex-shrink:0}
+#fullRank h2{margin:0;color:#79478e;font-size:20px;font-weight:700}
+#closeFullRank{width:34px;height:34px;flex-shrink:0;border:1px solid #e9d9ed;border-radius:50%;background:#fffcfa;color:#79478e;font:24px/1 system-ui,sans-serif;cursor:pointer;padding:0}
+#fullRankStatus,#fullRankCount{font-size:12px;opacity:.8;flex-shrink:0}
+#fullRankCount{padding-top:10px;border-top:1px solid #e9d9ed}
+#fullRankList{list-style:none;padding:0;margin:8px 0 0;overflow:auto;overscroll-behavior:contain;min-height:0;touch-action:pan-y}
+#fullRankList li{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px 5px;border-bottom:1px solid #e9d9ed}
+#fullRankList li:last-child{border-bottom:0}
+#fullRankList b{color:#79478e;font-variant-numeric:tabular-nums}
+#fullRankList span{overflow-wrap:anywhere;min-width:0}
+#fullRankList time{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(min-width:901px){#openRank{font-size:13px}}
 </style>
 </body></html>
